@@ -65,6 +65,7 @@
     <label for="f-name">Full name</label><input id="f-name" autocomplete="name">
     <label for="f-title">Job title</label><input id="f-title" autocomplete="organization-title">
     <label for="f-phone">Mobile number</label><input id="f-phone" autocomplete="tel" placeholder="+974 ...">
+    <label for="f-ext">Office extension <small>(optional)</small></label><input id="f-ext" inputmode="numeric" placeholder="e.g. 1012">
     
     
     <p class="note">The logo, colours, company details and website are the same for everyone.</p>
@@ -102,6 +103,8 @@ function build(which) {
   const phone = $('f-phone').value.trim() || F.phone;
   if (D.email) { const em = $('f-email').value.trim() || F.email; h = h.split(D.email).join(esc(em)); }
   h = h.split(D.name).join(esc(name)).split(ampTitle).join(esc(title)).split(D.phone).join(esc(phone));
+  const EXT = " &nbsp;|&nbsp; Ext. 1012";
+  if (EXT) { const ex = ($('f-ext').value || '').replace(/[^\d]/g, ''); h = h.split(EXT).join(ex ? EXT.replace(/\d+$/, ex) : ''); }
   const tpl = document.createElement('template'); tpl.innerHTML = h;
   { const t1 = tpl.content.querySelector('a[href^="tel:"]'); if (t1) t1.setAttribute('href', 'tel:' + phone.replace(/[^+\d]/g, '')); }
   if (D.linkedin) {
